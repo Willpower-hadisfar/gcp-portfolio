@@ -91,7 +91,13 @@ const processedProjects = await Promise.all(
   <main class="max-w-5xl mx-auto px-4 py-12 space-y-16">
 
     <!-- Nav -->
-    <nav class="flex justify-end">
+    <nav class="flex justify-end gap-6">
+      <a href="/work" class="text-sm font-mono text-slate-400 hover:text-slate-200 transition-colors">
+        Work
+      </a>
+      <a href="/research" class="text-sm font-mono text-slate-400 hover:text-slate-200 transition-colors">
+        Research
+      </a>
       <a href="/writing" class="text-sm font-mono text-slate-400 hover:text-slate-200 transition-colors">
         Writing &rarr;
       </a>
@@ -103,9 +109,14 @@ const processedProjects = await Promise.all(
         <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl">
           William Power
         </h1>
-        <p class="text-lg text-slate-400 max-w-2xl mx-auto">
-          Solution Architect specializing in Cloud Platforms, Enterprise RAG Integration, and Event-Driven Systems.
+        <p class="text-lg text-slate-300 max-w-2xl mx-auto">
+          Practitioner-researcher uniting resilient systems engineering, security governance, and mixed-methods inquiry—author of <em>Digital Operational Resilience: Practitioner’s Handbook</em> and <em>Elemental Architect</em>.
         </p>
+        <div class="flex flex-wrap justify-center gap-3 pt-1 text-xs font-mono">
+          <a href="/work" class="px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-slate-300 hover:border-slate-500 transition-colors">Systems &amp; Security</a>
+          <a href="/research" class="px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-slate-300 hover:border-slate-500 transition-colors">Applied Research</a>
+          <a href="/writing#books" class="px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-slate-300 hover:border-slate-500 transition-colors">Books &amp; Games</a>
+        </div>
       </div>
 
       <!-- Interactive AI RAG Widget -->
