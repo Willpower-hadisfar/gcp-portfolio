@@ -1,0 +1,141 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const lanes = [
+  {
+    lane: 'Systems & Security in the Wild',
+    summary: 'High-availability architecture, security community work, and regulated advisory framed around risk boundaries, auditability, and real-world failure modes.',
+    items: [
+      {
+        title: 'Frank Darcy Associates Limited',
+        tag: 'Advisory Practice',
+        href: 'https://frankdarcyassociates.com',
+        problem: 'Regulated European enterprises need audit-grade assurance before adopting Physical AI, robotics, or automated Digital Product Passports.',
+        constraint: 'Strict EU GMP Annex 1, PIC/S PE 009-18, CSRD/ESRS E5, and data-residency requirements with zero hardware or crypto lock-in.',
+        method: 'Fixed-scope readiness audits, telemetry-provenance blueprints, and milestone-billed pilot governance across FDA Robotics and Darcy Assurance.',
+        outcome: 'Two live sovereign advisory practices operating out of Dublin 15 (CRO 832048) with deterministic paid-only engagement gates.',
+      },
+      {
+        title: 'OWASP & Applied AI Security',
+        tag: 'Open Standards',
+        href: '/writing',
+        problem: 'Enterprise teams deploying agentic AI and RAG systems lack reproducible verification gates at the tool and prompt boundary.',
+        constraint: 'Security controls must survive CI/CD automation rather than living in static PDF binders.',
+        method: 'Threat-modeled evaluation harnesses, least-privilege token scoping, and deterministic spec-driven verification loops.',
+        outcome: 'Open patterns documented across community engagements and production case studies.',
+      },
+    ],
+  },
+  {
+    lane: 'Applied Research & Methods',
+    summary: 'Moving from empirical questions to defensible findings across systems resilience, AI governance, and human-in-the-loop tooling.',
+    items: [
+      {
+        title: 'Walton Institute Collaboration',
+        tag: 'Applied Research',
+        href: '/research',
+        problem: 'Bridging academic research rigour with practical engineering delivery in spatial/interactive systems and resilient compute.',
+        constraint: 'Real hardware budgets, reproducible measurement protocols, and clear separation between exploratory prototypes and production claims.',
+        method: 'Mixed-methods evaluation combining instrumented telemetry with structured practitioner walkthroughs.',
+        outcome: 'Ongoing research collaboration informing Piltown Games and resilient systems architecture.',
+      },
+    ],
+  },
+  {
+    lane: 'Books, Games & Public-Sector Reach',
+    summary: 'Translating complex mechanics—rules, incentives, compliance, and human behaviour—into shipped artifacts.',
+    items: [
+      {
+        title: 'Piltown Games',
+        tag: 'Mobile & 3D Studio',
+        href: 'https://alpha-site.williampower1.workers.dev',
+        problem: 'Shipping tactile, charming indie games without drowning in heavy engine boilerplate or live-service bloat.',
+        constraint: 'Solo-founder velocity targeting Android / Google Play with automated cloud CI builds.',
+        method: 'Shared pure-Kotlin simulation core (Gone Fishin’, Kaiser 2027) plus Godot 4.3 low-poly 3D vertical slice (Horse & Hound 3D).',
+        outcome: 'Four live alpha APKs built automatically via GitHub Actions and distributed for tester feedback.',
+      },
+      {
+        title: 'Public-Sector Governance & Resilience Themes',
+        tag: 'Sanitized Scope',
+        href: '/research',
+        problem: 'Supporting public-service delivery where resilience, procurement discipline, and clear accountability matter as much as code.',
+        constraint: 'Strictly scoped to approved, public-safe themes (governance, resilience, delivery patterns) until deliverables are cleared externally.',
+        method: 'Architecture decision records, evidence-led risk framing, and transparent acceptance criteria.',
+        outcome: 'Sanitized lessons distilled into reusable frameworks and practitioner essays.',
+      },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Selected Engagements | William Power"
+  description="Systems & Security, Applied Research & Methods, and Books, Games & Public-Sector work grouped by problem, constraint, method, and outcome."
+>
+  <main class="max-w-4xl mx-auto px-4 py-12 sm:py-16 space-y-14">
+    <nav class="flex flex-wrap items-center justify-between gap-4 text-sm font-mono text-slate-400">
+      <a href="/home" class="hover:text-slate-200 transition-colors">&larr; Home</a>
+      <div class="flex gap-5">
+        <a href="/work" class="text-white">Work</a>
+        <a href="/research" class="hover:text-slate-200 transition-colors">Research</a>
+        <a href="/writing" class="hover:text-slate-200 transition-colors">Writing</a>
+      </div>
+    </nav>
+
+    <header class="space-y-3">
+      <h1 class="font-sans text-4xl font-bold tracking-tight text-white">Selected Engagements</h1>
+      <p class="font-serif text-lg text-slate-400 leading-relaxed max-w-2xl">
+        Three coherent lanes rather than a scatter of logos. Each engagement follows problem &rarr; constraint &rarr; method &rarr; outcome.
+      </p>
+    </header>
+
+    {lanes.map((group) => (
+      <section class="space-y-6">
+        <div class="border-b border-slate-800 pb-3 space-y-1">
+          <h2 class="text-2xl font-bold text-slate-100">{group.lane}</h2>
+          <p class="text-sm text-slate-400">{group.summary}</p>
+        </div>
+        <div class="grid gap-6">
+          {group.items.map((item) => (
+            <article class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-xl font-semibold text-white">
+                  {item.href.startsWith('http') ? (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer" class="hover:text-indigo-300 transition-colors">
+                      {item.title} &nearr;
+                    </a>
+                  ) : (
+                    <a href={item.href} class="hover:text-indigo-300 transition-colors">
+                      {item.title} &rarr;
+                    </a>
+                  )}
+                </h3>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-indigo-950 text-indigo-400 border border-indigo-800">
+                  {item.tag}
+                </span>
+              </div>
+              <dl class="grid sm:grid-cols-2 gap-4 text-sm">
+                <div>
+                  <dt class="font-mono text-xs uppercase tracking-wider text-slate-500">Problem</dt>
+                  <dd class="text-slate-300 mt-1">{item.problem}</dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-xs uppercase tracking-wider text-slate-500">Constraint</dt>
+                  <dd class="text-slate-300 mt-1">{item.constraint}</dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-xs uppercase tracking-wider text-slate-500">Method &amp; Trade-Off</dt>
+                  <dd class="text-slate-300 mt-1">{item.method}</dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-xs uppercase tracking-wider text-slate-500">Outcome</dt>
+                  <dd class="text-slate-300 mt-1">{item.outcome}</dd>
+                </div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </main>
+</Layout>
