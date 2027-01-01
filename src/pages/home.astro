@@ -5,6 +5,27 @@ import AIAssistant from '../components/AIAssistant.vue';
 
 type WritingEntry = CollectionEntry<'writing'>;
 
+const engagements = [
+  {
+    name: 'Advisory Retainer',
+    cadence: '2–4 days / month',
+    description: 'Board-level risk governance, vendor and architecture reviews, and policy oversight.',
+    points: ['Risk and control oversight', 'Vendor and architecture reviews', 'Security policy and governance'],
+  },
+  {
+    name: 'Hands-on Fractional',
+    cadence: '1–2 days / week',
+    description: 'Embedded technical leadership for security audits, DPIAs, engineering direction and operational resilience.',
+    points: ['Security audits and DPIAs', 'Engineering team leadership', 'Operational resilience uplift'],
+  },
+  {
+    name: 'Readiness Assessment',
+    cadence: '2 weeks · fixed scope',
+    description: 'A focused architecture and risk audit with prioritized findings and a practical roadmap — a natural first step into ongoing fractional support.',
+    points: ['Architecture and risk review', 'Prioritized remediation plan', 'Board-ready findings'],
+  },
+];
+
 // 1. Fetch data from content collections
 const rawExperience = await getCollection('experience');
 const rawProjects = await getCollection('projects');
@@ -92,6 +113,9 @@ const processedProjects = await Promise.all(
 
     <!-- Nav -->
     <nav class="flex justify-end gap-6">
+      <a href="#advisory" class="text-sm font-mono text-slate-400 hover:text-slate-200 transition-colors">
+        Advisory
+      </a>
       <a href="/work" class="text-sm font-mono text-slate-400 hover:text-slate-200 transition-colors">
         Work
       </a>
@@ -121,6 +145,70 @@ const processedProjects = await Promise.all(
 
       <!-- Interactive AI RAG Widget -->
       <AIAssistant client:load />
+    </section>
+
+    <!-- Advisory & Fractional Leadership Section -->
+    <section id="advisory" aria-labelledby="advisory-heading" class="scroll-mt-24 space-y-8 rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/40 p-6 sm:p-8">
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono uppercase tracking-[0.18em] text-emerald-400">Fractional leadership</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-indigo-950 text-indigo-300 border border-indigo-800">PowerWorks</span>
+          </div>
+          <h2 id="advisory-heading" class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Fractional CTO &amp; CISO, backed by hands-on engineering
+          </h2>
+        </div>
+        <div class="space-y-3">
+          <p class="text-base leading-relaxed text-slate-300">
+            Senior technology and security leadership for SMEs and scaling tech firms navigating GDPR, NIS2, DORA and AI governance — without the cost or day-to-day need for a full-time C-suite hire.
+          </p>
+          <p class="text-sm leading-relaxed text-slate-400">
+            Delivered through PowerWorks, every engagement pairs board-level advisory with solution architecture and verifiable technical assurance — so the strategy holds up in practice, not just in a policy document.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        {engagements.map((engagement, index) => (
+          <article class="flex flex-col rounded-xl border border-slate-800/80 bg-slate-950/50 p-5">
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-xs font-mono text-slate-600">0{index + 1}</span>
+              <span class="text-xs font-mono text-indigo-300 whitespace-nowrap">{engagement.cadence}</span>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold text-white">{engagement.name}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">{engagement.description}</p>
+            <ul class="mt-5 space-y-2 border-t border-slate-800/80 pt-4 text-sm text-slate-300">
+              {engagement.points.map((point) => (
+                <li class="flex gap-2.5">
+                  <span aria-hidden="true" class="mt-2 h-1 w-1 shrink-0 rounded-full bg-emerald-400"></span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div class="flex flex-col gap-4 border-t border-slate-800/80 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p class="max-w-xl text-sm leading-relaxed text-slate-400">
+          Most engagements begin with the two-week readiness assessment; ongoing support is scoped to the cadence that fits your team.
+        </p>
+        <div class="flex shrink-0 flex-col gap-2 sm:items-end">
+          <a
+            href="mailto:william.power@powerworks.global?subject=Fractional%20CTO%20%2F%20CISO%20enquiry"
+            class="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
+          >
+            Discuss a fractional engagement <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="mailto:william.power@powerworks.global"
+            class="text-xs font-mono text-slate-500 transition-colors hover:text-slate-300"
+          >
+            william.power@powerworks.global
+          </a>
+        </div>
+      </div>
     </section>
 
     <!-- Featured Projects Section -->
